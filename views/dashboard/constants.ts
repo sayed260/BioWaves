@@ -18,7 +18,7 @@ export const DASHBOARD_MODULES: DashboardModule[] = [
     id: 'anpr',
     title: 'ANPR',
     icon: '/images/SVG/cctv-camera.svg',
-    href: '#',
+    href: '/anpr/dashboard',
     angle: -90,
   },
   {
@@ -46,21 +46,21 @@ export const DASHBOARD_MODULES: DashboardModule[] = [
     id: 'identity-management-orbit',
     title: 'Identity Management',
     icon: '/images/SVG/palm-scanner.svg',
-    href: '#',
+    href: '/identity-management/dashboard',
     angle: 90,
   },
   {
     id: 'visitor-management',
     title: 'Visitor Management',
     icon: '/images/SVG/cardVM.svg',
-    href: '#',
+    href: '/visitor-management/dashboard',
     angle: 135,
   },
   {
     id: 'keyless-module',
     title: 'Keyless Module',
     icon: '/images/SVG/keyless.svg',
-    href: '#',
+    href: '/keyless/dashboard',
     angle: 180,
   },
   {
@@ -76,19 +76,19 @@ export const DASHBOARD_CENTER_SECTIONS: DashboardCenterSection[] = [
   {
     id: 'reports',
     label: 'Reports',
-    href: '/all/logs',
+    href: '/identity-management/reports',
     position: 'top',
   },
   {
     id: 'users',
     label: 'Users',
-    href: '/users',
+    href: '/identity-management/users',
     position: 'bottom-right',
   },
   {
     id: 'devices',
     label: 'Devices',
-    href: '/devices',
+    href: '/identity-management/devices',
     position: 'bottom-left',
   },
 ];

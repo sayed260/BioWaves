@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BIOWAVE_LOGO_SRC, SIDEBAR_NAV_ITEMS } from '@/shared/components/layout/sidebar/sidebar.constants';
 import SidebarItem from '@/shared/components/layout/SidebarItem';
-import { SIDEBAR_WIDTH } from '@/shared/constants/layout';
+import { HEADER_HEIGHT, SIDEBAR_WIDTH } from '@/shared/constants/layout';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -15,7 +15,13 @@ interface SidebarProps {
   variant: 'permanent' | 'temporary';
 }
 
-function SidebarContent() {
+function SidebarContent({
+  showMobileHeader = false,
+  onNavigate,
+}: {
+  showMobileHeader?: boolean;
+  onNavigate?: () => void;
+}) {
   return (
     <Box
       sx={(theme) => ({
@@ -24,30 +30,33 @@ function SidebarContent() {
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: theme.palette.sidebar.background,
-        borderRight: `1px solid ${theme.palette.sidebar.divider}`,
+        boxSizing: 'border-box',
       })}
     >
-      <Box
-        component={Link}
-        href="/dashboard"
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          px: 2,
-          pt: 2.5,
-          pb: 2,
-          textDecoration: 'none',
-        }}
-      >
-        <Image
-          src={BIOWAVE_LOGO_SRC}
-          alt="BioWave"
-          width={130}
-          height={40}
-          priority
-          style={{ width: 'auto', height: 'auto', maxWidth: 130 }}
-        />
-      </Box>
+      {showMobileHeader && (
+        <Box
+          component={Link}
+          href="/dashboard"
+          onClick={onNavigate}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            px: 2,
+            py: 2,
+            borderBottom: (theme) => `1px solid ${theme.palette.sidebar.divider}`,
+            textDecoration: 'none',
+          }}
+        >
+          <Image
+            src={BIOWAVE_LOGO_SRC}
+            alt="BioWave"
+            width={130}
+            height={36}
+            priority
+            style={{ width: 'auto', height: 32, maxWidth: 130 }}
+          />
+        </Box>
+      )}
 
       <Box
         sx={{
@@ -55,12 +64,22 @@ function SidebarContent() {
           overflowY: 'auto',
           overflowX: 'hidden',
           px: 1,
-          pb: 2,
+          py: 1.5,
+          '&::-webkit-scrollbar': {
+            width: '6px',
+          },
+          '&::-webkit-scrollbar-thumb': {
+            backgroundColor: 'rgba(0,0,0,0.15)',
+            borderRadius: '3px',
+          },
+          '&::-webkit-scrollbar-thumb:hover': {
+            backgroundColor: 'rgba(0,0,0,0.25)',
+          },
         }}
       >
         <List disablePadding component="nav">
           {SIDEBAR_NAV_ITEMS.map((item) => (
-            <SidebarItem key={item.id} item={item} />
+            <SidebarItem key={item.id} item={item} onNavigate={onNavigate} />
           ))}
         </List>
       </Box>
@@ -78,13 +97,16 @@ export default function Sidebar({ mobileOpen, onMobileClose, variant }: SidebarP
         ModalProps={{ keepMounted: true }}
         sx={{
           display: { xs: 'block', md: 'none' },
+          zIndex: (theme) => theme.zIndex.drawer + 2,
           '& .MuiDrawer-paper': {
             width: SIDEBAR_WIDTH,
             boxSizing: 'border-box',
+            backgroundColor: (theme) => theme.palette.sidebar.background,
+            border: 'none',
           },
         }}
       >
-        <SidebarContent />
+        <SidebarContent showMobileHeader onNavigate={onMobileClose} />
       </Drawer>
     );
   }
@@ -100,7 +122,14 @@ export default function Sidebar({ mobileOpen, onMobileClose, variant }: SidebarP
         '& .MuiDrawer-paper': {
           width: SIDEBAR_WIDTH,
           boxSizing: 'border-box',
-          border: 'none',
+          top: `${HEADER_HEIGHT}px`,
+          height: `calc(100vh - ${HEADER_HEIGHT}px)`,
+          borderRight: (theme) => `1px solid ${theme.palette.sidebar.divider}`,
+          borderTop: 'none',
+          borderBottom: 'none',
+          borderLeft: 'none',
+          backgroundColor: (theme) => theme.palette.sidebar.background,
+          zIndex: (theme) => theme.zIndex.drawer,
         },
       }}
     >

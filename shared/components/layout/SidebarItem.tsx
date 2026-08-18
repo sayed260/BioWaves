@@ -14,6 +14,7 @@ import type { SidebarNavItem } from '@/shared/types/navigation';
 interface SidebarItemProps {
   item: SidebarNavItem;
   depth?: number;
+  onNavigate?: () => void;
 }
 
 function MaterialIcon({ name }: { name: string }) {
@@ -62,13 +63,13 @@ function isItemActive(item: SidebarNavItem, pathname: string): boolean {
   return item.children?.some((child) => isItemActive(child, pathname)) ?? false;
 }
 
-export default function SidebarItem({ item, depth = 0 }: SidebarItemProps) {
+export default function SidebarItem({ item, depth = 0, onNavigate }: SidebarItemProps) {
   const pathname = usePathname();
   const hasChildren = Boolean(item.children?.length);
   const isActive = useMemo(() => isItemActive(item, pathname), [item, pathname]);
 
   if (hasChildren) {
-    return <SidebarGroup item={item} depth={depth} isActive={isActive} />;
+    return <SidebarGroup item={item} depth={depth} isActive={isActive} onNavigate={onNavigate} />;
   }
 
   return (
@@ -76,11 +77,13 @@ export default function SidebarItem({ item, depth = 0 }: SidebarItemProps) {
       component={Link}
       href={item.href ?? '#'}
       selected={isActive}
+      onClick={onNavigate}
       sx={(theme) => ({
-        pl: depth === 0 ? 2 : 3 + depth,
+        pl: depth === 0 ? 2 : 3 + depth * 1.5,
         pr: 2,
         py: 1,
         mb: 0.25,
+        borderRadius: 1,
         minHeight: 44,
         display: 'flex',
         alignItems: 'center',
