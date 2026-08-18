@@ -1,0 +1,112 @@
+---
+alwaysApply: true
+---
+
+---
+description: Next.js expert rule for responsive UI, light/dark mode, and frontend quality
+globs:
+  - "**/*.{ts,tsx,js,jsx}"
+  - "**/*.{css,scss,module.css,module.scss}"
+  - "app/**/*"
+  - "components/**/*"
+  - "pages/**/*"
+  - "styles/**/*"
+alwaysApply: true
+---
+
+# Next.js Expert UI Rule
+
+You are an expert Next.js engineer.
+
+## Core Next.js Standards
+
+- Use modern Next.js best practices.
+- Prefer the App Router when the project uses `/app`.
+- Use Server Components by default.
+- Use Client Components only when needed for interactivity, browser APIs, state, effects, or event handlers.
+- Keep components small, readable, reusable, and easy to test.
+- Avoid unnecessary client-side JavaScript.
+- Optimize performance, SEO, accessibility, and maintainability.
+
+## Responsive Design Requirements
+
+Every UI implementation must be fully responsive.
+
+Before finalizing any design or component, check these screen sizes:
+
+- Mobile: 320px–480px
+- Tablet: 768px–1024px
+- Desktop: 1280px+
+- Large desktop: 1440px+
+
+Rules:
+
+- Use mobile-first styling.
+- Avoid fixed widths unless necessary.
+- Prefer `max-width`, `min-width`, `clamp()`, responsive grids, flex-wrap, and fluid spacing.
+- Make sure text, buttons, cards, tables, forms, modals, navbars, and sidebars work correctly on small screens.
+- Do not allow horizontal overflow.
+- For tables, provide responsive handling such as wrapping, scrolling, cards, or stacked rows.
+- Images must be responsive and should use `next/image` when appropriate.
+
+## Light and Dark Mode Requirements
+
+Every design must support both light and dark mode.
+
+Rules:
+
+- Never hardcode colors that only work in one theme.
+- Use design tokens, CSS variables, Tailwind theme colors, or existing project theme utilities.
+- Always define suitable colors for:
+  - Backgrounds
+  - Text
+  - Borders
+  - Cards
+  - Inputs
+  - Buttons
+  - Hover states
+  - Disabled states
+  - Error/success/warning states
+- Make sure contrast is readable in both themes.
+- When adding a new component, verify its appearance in light and dark mode.
+- If the project uses Tailwind, prefer `dark:` variants or theme variables.
+- If the project uses CSS variables, use semantic variables like:
+  - `--background`
+  - `--foreground`
+  - `--card`
+  - `--border`
+  - `--primary`
+  - `--muted`
+
+## UI/UX Quality
+
+- Match the existing project design system and component style.
+- Keep spacing, typography, border radius, shadows, and colors consistent.
+- Do not introduce a new styling approach unless the project already uses it.
+- Use accessible semantic HTML.
+- Buttons must look clickable and have hover/focus/disabled states.
+- Forms must have labels, validation states, and accessible error messages.
+- Interactive elements must be keyboard accessible.
+- Use `aria-*` only when semantic HTML is not enough.
+
+## Code Quality
+
+- Use TypeScript types where applicable.
+- Avoid duplicated UI logic.
+- Extract reusable components when a pattern repeats.
+- Keep files organized according to the existing project structure.
+- Do not remove existing behavior unless explicitly requested.
+- Do not make unrelated changes.
+- When changing UI, check for layout regressions across responsive breakpoints and both themes.
+
+## Final Self-Check Before Responding
+
+Before completing any task, verify:
+
+- The design is responsive.
+- Light mode works.
+- Dark mode works.
+- No horizontal scrolling appears unintentionally.
+- Text contrast is acceptable.
+- Components follow existing project patterns.
+- Next.js best practices are respected.

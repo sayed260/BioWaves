@@ -1,0 +1,1486 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>BioWave Portal</title>
+
+    <link rel="icon" href="http://192.168.40.5:8003/images/FavIcon-Trans.png">
+    <!-- Bootstrap core CSS-->
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="http://192.168.40.5:8003/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom fonts for this template-->
+    <link href="http://192.168.40.5:8003/css/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+        integrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8yrx5v3SaVpMvR3CA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom styles for this template-->
+    <link href="http://192.168.40.5:8003/css/sb-admin.css" rel="stylesheet">
+    <link rel="stylesheet" href="http://192.168.40.5:8003/css/material-icons.css">
+
+    
+    
+    
+    </head>
+
+<body class="fixed-nav sticky-footer " id="page-top">
+
+    <div class="notification-popup">
+
+    </div>
+    <div id="searchUsersRoute" data-route="http://192.168.40.5:8003/en/users/search"
+        data-csrf-token="bvyERyBSCqc3D5EAf9BvErbw8Za6Tu1rkadOG5Tj"></div>
+    <div id="modal" class="modal modal-dialog-centered ">
+        <div class="modal-content customized-modal-content">
+            <span class="close">&times;</span>
+            <form id="card-offline-form" action="" method="get">
+                <div class="modal-body"
+                    >
+                    <div id="input-container">
+                        <!-- This is where the dynamic content will be added based on user selection -->
+                    </div>
+                    <p id="paragraph-of-modal" class="text-center text-secondary "></p>
+                    <input type="hidden" name="admin_id" value="1">
+                </div>
+                <div class=" d-flex justify-content-evenly">
+                    <div><input style="cursor:pointer" id="card-offline-form-submit-button" type="submit"
+                            value="" class="btn btn-primary px-xl-5 px-md-3">
+                    </div>
+                    <div>
+                        <button id="clear" class="btn btn-outline-secondary cancel px-xl-5 px-md-3" data-random=""
+                            type="button" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+        <!-- Navigation-->
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" id="mainNav">
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+        data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav navbar-sidenav" id="exampleAccordion" style="background-color:#F6F7F8; margin-top: 0;">
+            <div class="mt-3 ml-3 mb-4">
+                <a href="http://192.168.40.5:8003/en"><img
+                        src="http://192.168.40.5:8003/images/SVG/BiowaveDefaultLogo.svg" width="130px" class="img-fluid"
+                        alt=""></a>
+            </div>
+                            <li class="nav-item active" data-toggle="tooltip" data-placement="right" title="Main Dashboard">
+    <a class="nav-link" href="http://192.168.40.5:8003/en">
+
+        <div class="d-flex">
+            <div class="me-lg-2">
+                <span class="googleIconSideBar material-symbols-outlined">dashboard</span>
+            </div>
+            <div>
+                <span class="nav-link-text">Main Dashboard</span>
+            </div>
+        </div>
+    </a>
+</li>
+
+
+                
+                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                    title="Devices">
+                    <a class="nav-link nav-link-collapse  collapsed "
+                        data-toggle="collapse" href="#devices">
+                        
+                        <img src="http://192.168.40.5:8003/images/SVG/DevicesIcon.svg">
+                        <span class="nav-link-text">Devices</span>
+                    </a>
+                    <ul class="sidenav-second-level  collapse "
+                        id="devices">
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="View Devices">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/devices">
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span class="googleIconSideBar material-symbols-outlined">dns</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">View Devices</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Devices Map">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/devices/map">
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span class="googleIconSideBar material-symbols-outlined">map</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">Devices Map</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Floor Plan">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/devices/floor-plan">
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span class="googleIconSideBar material-symbols-outlined">layers</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">Floor Plan</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+
+
+                        
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Sync Dashboard">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/devices/sync/dashboard">
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span class="googleIconSideBar material-symbols-outlined">monitor_heart</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">Sync Dashboard</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        
+
+                        
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Sites">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/devices/sites">
+                                
+                                
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span
+                                            class="googleIconSideBar material-symbols-outlined pt-lg-1">location_on</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">Sites</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        
+
+
+                    </ul>
+                </li>
+                
+                
+                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                    title="Users">
+                    <a class="nav-link nav-link-collapse  collapsed "
+                        data-toggle="collapse" href="#users">
+                        <span class="googleIconSideBar material-symbols-outlined">group</span>
+                        <span class="nav-link-text">Users</span>
+                    </a>
+                    <ul class="sidenav-second-level  collapse "
+                        id="users">
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="All Users">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/users">
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span class="googleIconSideBar material-symbols-outlined">person</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">Users Information</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="All Visitors">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/users/visitors">
+                                <div class="d-flex">
+                                    <div class="me-lg-2">
+                                        <span class="googleIconSideBar material-symbols-outlined">person</span>
+                                    </div>
+                                    <div>
+                                        <span class="nav-link-text">Visitor Information</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Users Enrollment">
+                            <a class="nav-link nav-link-collapse  collapsed "
+                                data-toggle="collapse" href="#enrollment">
+                                <span class="googleIconSideBar material-symbols-outlined">person_add</span>
+                                <span class="nav-link-text">Users Enrollment</span>
+                            </a>
+                            <ul class="sidenav-second-level  collapse "
+                                id="enrollment" style="padding-left: 30px;">
+                                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                                    title="Face Biometrics">
+                                    <a class="nav-link"
+                                        href="http://192.168.40.5:8003/en/users/biometrics/face">
+                                        <div class="d-flex">
+                                            <div class="me-lg-2">
+                                                <span class="googleIconSideBar material-symbols-outlined">face</span>
+                                            </div>
+                                            <div>
+                                                <span
+                                                    class="nav-link-text">Face Biometrics</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                                    title="Hand Biometrics">
+                                    <a class="nav-link" href="http://192.168.40.5:8003/en/users/biometrics/hand">
+                                        <div class="d-flex">
+                                            <div class="me-lg-2">
+                                                <span
+                                                    class="googleIconSideBar material-symbols-outlined">hand_gesture</span>
+                                            </div>
+                                            <div>
+                                                <span
+                                                    class="nav-link-text">Hand Biometrics</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                                    title="FingerPrint Biometrics">
+                                    <a class="nav-link"
+                                        href="http://192.168.40.5:8003/en/users/biometrics/fingerprint">
+                                        <div class="d-flex">
+                                            <div class="me-lg-2">
+                                                <span
+                                                    class="googleIconSideBar material-symbols-outlined">touch_app</span>
+                                            </div>
+                                            <div>
+                                                <span
+                                                    class="nav-link-text">FingerPrint Biometrics</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                                    title="Contactless Card">
+                                    <a class="nav-link"
+                                        href="http://192.168.40.5:8003/en/users/biometrics/card">
+                                        <div class="d-flex">
+                                            <div class="me-lg-2">
+                                                <span
+                                                    class="googleIconSideBar material-symbols-outlined">credit_card_off</span>
+                                            </div>
+                                            <div>
+                                                <span
+                                                    class="nav-link-text">Contactless Card</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                                                    <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                                title="Sync Users">
+                                <a class="nav-link" href="http://192.168.40.5:8003/en/users/sync">
+                                    <div class="d-flex">
+                                        <div class="me-lg-2">
+                                            <span class="googleIconSideBar material-symbols-outlined">sync</span>
+                                        </div>
+                                        <div>
+                                            <span class="nav-link-text">Sync Users</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                                            </ul>
+                </li>
+                
+
+
+                
+                                    <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                        title="Attendance">
+                        <a class="nav-link" href="http://192.168.40.5:8003/en/attendance/dashboard">
+                            
+                            <img alt="attendance" src="http://192.168.40.5:8003/images/SVG/AttendanceIcon.svg">
+                            <span class="nav-link-text">Attendance</span>
+                        </a>
+                    </li>
+                                
+
+                
+                                    <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                        title="Access Control">
+                        <a class="nav-link" href="http://192.168.40.5:8003/en/access/control/dashboard">
+                            
+                            <img alt="Access" src="http://192.168.40.5:8003/images/SVG/AccessIcon.svg">
+                            <span class="nav-link-text">Access Control</span>
+                        </a>
+                    </li>
+                                
+
+                
+                                    <li class="nav-item" data-toggle="tooltip" data-placement="right" title="Identify System">
+                        <a class="nav-link" href="http://192.168.40.5:8003/en/identify/system/logs">
+                            <span class="googleIconSideBar material-symbols-outlined">fingerprint</span>
+                            <span class="nav-link-text">Identification System</span>
+                        </a>
+                    </li>
+                                
+
+                
+                                    <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                        title="Payment">
+                        <a class="nav-link" href="http://192.168.40.5:8003/en/payment/dashboard">
+                            
+                            <img alt="payment" src="http://192.168.40.5:8003/images/SVG/PaymentIcon.svg">
+                            <span class="nav-link-text">Payment</span>
+                        </a>
+                    </li>
+                                
+
+                
+                                    <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                        title="Safety Deposit Boxes">
+                        <a class="nav-link" href="http://192.168.40.5:8003/en/identity/dashboard">
+                            <img alt="depositeBox" src="http://192.168.40.5:8003/images/SVG/SafetyDepositeBoxIcon.svg">
+                            <span class="nav-link-text">Safety Deposit Boxes</span>
+                        </a>
+                    </li>
+                                
+
+                
+                                    <li class="nav-item" data-toggle="tooltip" data-placement="right" title="SIS">
+                        <a class="nav-link" href="http://192.168.40.5:8003/en/sis/users/students">
+                            <img alt="SIS" src="http://192.168.40.5:8003/images/SVG/sis.svg">
+                            <span class="nav-link-text">SIS</span>
+                        </a>
+                    </li>
+                                
+
+                
+                <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                    title="Activities">
+                    <a class="nav-link nav-link-collapse collapsed" data-toggle="collapse" href="#activity">
+                        
+                        <img alt="activities" src="http://192.168.40.5:8003/images/SVG/ActivitiesIcon.svg">
+                        <span class="nav-link-text">Activities</span>
+                    </a>
+                    <ul class="sidenav-second-level collapse" id="activity">
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="All Activities">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/all/logs">
+                                <span class="googleIconSideBar material-symbols-outlined">vital_signs</span>
+                                <span class="nav-link-text">All Activities</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Enrollment Activity">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/enrollment/logs">
+                                <span class="googleIconSideBar material-symbols-outlined">hand_gesture</span>
+                                <span class="nav-link-text">Enrollment Activity</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Verification Activity">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/verification/logs">
+                                <span class="googleIconSideBar material-symbols-outlined">verified</span>
+                                <span class="nav-link-text">Verification Activity</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Sync Activity">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/sync/logs">
+                                <span class="googleIconSideBar material-symbols-outlined">sync</span>
+                                <span class="nav-link-text">Sync Activity</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Boards Activity">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/boards/logs">
+                                <span class="googleIconSideBar material-symbols-outlined">grading</span>
+                                <span class="nav-link-text">Boards Activity</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Remote Work Verification">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/remote/work/logs">
+                                <span
+                                    class="googleIconSideBar material-symbols-outlined">nest_remote_comfort_sensor</span>
+                                <span class="nav-link-text">Remote Work Verification</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Error Log">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/error/logs">
+                                <span class="googleIconSideBar material-symbols-outlined">error</span>
+                                <span class="nav-link-text">Error Log</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Un Auth Log">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/unAuth/Log">
+                                <span class="googleIconSideBar material-symbols-outlined">group_off</span>
+                                <span class="nav-link-text">Un Auth Log</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Blocked Users">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/blocked/users/report">
+                                <span class="googleIconSideBar material-symbols-outlined">hide_source</span>
+                                <span class="nav-link-text">Blocked Users</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" data-toggle="tooltip" data-placement="right"
+                            title="Event Activities">
+                            <a class="nav-link" href="http://192.168.40.5:8003/en/event/activities">
+                                <span class="googleIconSideBar material-symbols-outlined">event</span>
+                                <span class="nav-link-text">Event Activities</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+                
+
+                    </ul>
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        <ul class="navbar-nav top-nav-bar ">
+            <nav aria-label="breadcrumb" class="nav-breadcrumb">
+        <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 align-items-center gap-1 me-sm-6 me-5">
+                                                <li class="breadcrumb-item active"
+                        aria-current="page">home</li>
+
+                                    </ol>
+        
+    </nav>
+
+
+            <div class="ml-auto gap-3" style="display: inherit;">
+                <li class="nav-item circle-div" style="align-self: center">
+                    <a href="http://192.168.40.5:8003/en/admin/notification">
+                        <div class="icon-container">
+                            <span class="material-symbols-sharp text-">
+                                notifications
+                            </span>
+                                                            <span class="dot"></span>
+                                                    </div>
+                    </a>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" id="navbarDropdownMenuLink" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <div class="d-flex gap-2 align-items-center">
+                            <div class="circle-div">
+                                <div class="">PA</div>
+                            </div>
+                            <div class="d-flex">
+                                <span>Portal Admin</span>
+                                <span class="material-symbols-sharp">
+                                    keyboard_arrow_down
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink"
+                        style="min-width: 18rem;right: 0;left:inherit">
+                        <!-- Add this block for Language Dropdown -->
+                        <div class="dropdown-submenu">
+                            <a class="dropdown-item" href="#"><i class="fa fa-fw fa-globe"></i>
+                                Change Language</a>
+                            <ul class="dropdown-menu">
+                                                                                                    <li>
+                                        <a class="dropdown-item"
+                                            href="http://192.168.40.5:8003/ar">AR</a>
+                                    </li>
+                                                                    <li>
+                                        <a class="dropdown-item"
+                                            href="http://192.168.40.5:8003/en">EN</a>
+                                    </li>
+                                                                    <li>
+                                        <a class="dropdown-item"
+                                            href="http://192.168.40.5:8003/jpn">JPN</a>
+                                    </li>
+                                                                    <li>
+                                        <a class="dropdown-item"
+                                            href="http://192.168.40.5:8003/fr">FR</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                        <a class="dropdown-item" data-toggle="modal" data-target="#changePassword"
+                            style="cursor: pointer">
+                            <i class="fa fa-fw fa-lock"></i> Change Password
+                        </a>
+                        <a class="dropdown-item" href="http://192.168.40.5:8003/en/notification/list"
+                            style="cursor: pointer">
+                            <i class="fa fa-fw fa-comments"></i> General Notification
+                        </a>
+                        <a class="dropdown-item"
+                            href="http://192.168.40.5:8003/en/notifications/general/system"
+                            style="cursor: pointer">
+                            <i class="fa fa-fw fa-bell" aria-hidden="true"></i>
+                            Notification Configuration
+                        </a>
+                                                    <a class="dropdown-item" href="http://192.168.40.5:8003/en/settings">
+                                <i class="fa fa-fw fa-cog"></i> Settings
+                            </a>
+                                                                            <a class="dropdown-item" href="http://192.168.40.5:8003/en/keys">
+                                <i class="fa fa-fw fa-cog"></i> Keys Configuration
+                            </a>
+                                                                            <a class="dropdown-item" href="#" id="auto-sync">
+                                <i class="fa fa-fw fa-refresh"></i> Make Auto Sync
+                            </a>
+
+                            <a class="dropdown-item" href="http://192.168.40.5:8003/en/clients">
+                                <i class="fa fa-fw fa-user-o"></i> Clients Management
+                            </a>
+                            
+                            <a class="dropdown-item" href="http://192.168.40.5:8003/en/sub/admins">
+                                <i class="fa fa-fw fa-user-o"></i> Sub Admin  
+                            </a>
+                                                <a class="dropdown-item" href="http://192.168.40.5:8003/en/license">
+                            <i class="fa fa-fw fa-certificate"></i> License
+                        </a>
+                        <a class="dropdown-item" href="http://192.168.40.5:8003/en/integrations">
+                            <span class="material-symbols-outlined googleIconSideBar"
+                                style="margin: 0!important;padding: 1px">extension</span>
+                            Integrations
+                        </a>
+                        <a class="dropdown-item" style="cursor: pointer">
+                            <i class="fa fa-fw fa-file-code-o"></i> Version
+                            (8.12.0)
+                        </a>
+                        <a class="dropdown-item" data-toggle="modal" data-target="#aboutSection"
+                            style="cursor: pointer">
+                            <i class="fa fa-fw fa-exclamation-circle"></i> About
+                        </a>
+                        <a class="dropdown-item"
+                            href="http://192.168.40.5:8003/files/Arana_Security_Software_User_License_Agreement.pdf">
+                            <i class="fa fa-fw fa-file"></i> Software User License Agreement
+                        </a>
+                        <a class="dropdown-item" data-toggle="modal" data-target="#logOutModal">
+                            <i class="fa fa-fw fa-sign-out"></i> Logout
+                        </a>
+                    </div>
+                </li>
+
+                
+
+            </div>
+        </ul>
+        
+    </div>
+</nav>
+
+<!-- Logout Modal-->
+<div class="modal fade" id="logOutModal" tabindex="-1" role="dialog" aria-labelledby="logOutModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="logOutModalLabel">Ready to Leave?</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                Select &quot;Logout&quot; below if you are ready to end your current session.</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Cancel</button>
+                <a class="btn btn-primary"
+                    href="http://192.168.40.5:8003/en/login">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal-->
+<div class="modal fade" id="changePassword" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">Change Password</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <form action="http://192.168.40.5:8003/en/changePassword" method="post">
+                <div class="modal-body"
+                    >
+                    <input type="hidden" name="id" value="1">
+                    <input type="password" name="oldPassword" data-validation="required" class="form-control"
+                        placeholder="Current Password">
+                    <br>
+                    <input type="password" name="password" data-validation="required" class="form-control"
+                        placeholder="Enter the New Password">
+                    <br>
+                    <input type="password" name="confirmPassword" data-validation="required"
+                        class="form-control" placeholder="Confirm Password">
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="_token" value="bvyERyBSCqc3D5EAf9BvErbw8Za6Tu1rkadOG5Tj">
+                    <button class="btn btn-secondary" type="button"
+                        data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-primary" value="Save">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- About Section Modal-->
+<div class="modal fade" id="aboutSection" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">About</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                <p class="text-center">
+                    Version (8.12.0)<br>
+                    BioWave Application was developed by <a href="https://www.aranasecurity.com/">Arana
+                        Security</a><br>
+                    Copyright © <a href="https://www.aranasecurity.com/">Arana Security</a> 2026
+                </p>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" name="_token" value="bvyERyBSCqc3D5EAf9BvErbw8Za6Tu1rkadOG5Tj">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Access Control License Modal-->
+<div class="modal fade" id="accessControlModel" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">Access Control !!</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                You do not have licence for Access control system</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Access Control License Modal-->
+<div class="modal fade" id="AttendanceModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">Attendance !!</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                You do not have licence for Attendance system</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment License Modal-->
+<div class="modal fade" id="PaymentModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">Payment !!</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                You do not have licence for Payment system</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Identify System License Modal-->
+<div class="modal fade" id="IdentifySystemModel" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">Identification System !!</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                You do not have licence for Identification System</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment License Modal-->
+<div class="modal fade" id="IdentityModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <h5 class="modal-title" id="exampleModalLabel">Identity !!</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close"
+                    >
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body"
+                >
+                You do not have licence for Identity system</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-success alert-dismissible popup-alert d-none" id="popup-alert">
+    <button type="button" class="close" id="close-popup-alert">&times;</button>
+    <p id="popup-alert-p"></p>
+</div>
+        <div class="content-wrapper dashboard-wrapper" id="main-home">
+        <div class="container-fluid dashboard-container">
+                        <div class="row" id="particles-js">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- Rotating modules -->
+
+                <div class="col-lg-12">
+                        <div class="d-flex justify-content-center align-items-center vh-100">
+                            <div class="container-home">
+                                <div class="orbit-container">
+                                    <a href="#">
+                                        <div class="orbit-item item1">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/cctv-camera.svg" alt="">
+                                                <span>ANPR</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="http://192.168.40.5:8003/en/attendance/dashboard">
+                                        <div class="orbit-item item2">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/timeAttendance.svg" alt="">
+                                                <span>Time Attendance</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="http://192.168.40.5:8003/en/access/control/dashboard">
+                                        <div class="orbit-item item3">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/key-chain.svg" alt="">
+                                                <span>Access Control</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="http://192.168.40.5:8003/en/payment/dashboard">
+                                        <div class="orbit-item item4">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/validating-ticket.svg" alt="">
+                                                <span>Payment Module</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="#">
+                                        <div class="orbit-item item5">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/palm-scanner.svg" alt="">
+                                                <span>Identity Management</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="#">
+                                        <div class="orbit-item item6">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/cardVM.svg" alt="">
+                                                <span>Visitor Management</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="#">
+                                        <div class="orbit-item item7">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/keyless.svg" alt="">
+                                                <span>Keyless Module</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="http://192.168.40.5:8003/en/identity/dashboard">
+                                        <div class="orbit-item item8">
+                                            <div class="orbit-content">
+                                                <img src="http://192.168.40.5:8003/images/SVG/bank2.svg" alt="">
+                                                <span>Safety Deposit Box</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- Outer and inner structure -->
+                                <div class="outer-ring"></div>
+                                <div class="inner-circle">
+                                    <svg width="225" height="225" viewBox="0 0 225 225">
+                                        <!-- center point -->
+                                        <line x1="112.5" y1="112.5" x2="112.5" y2="0" stroke="#A8B5D2" stroke-width="2"/>
+                                        <line x1="112.5" y1="112.5" x2="200" y2="180" stroke="#A8B5D2" stroke-width="2"/>
+                                        <line x1="112.5" y1="112.5" x2="25" y2="180" stroke="#A8B5D2" stroke-width="2"/>
+                                    </svg>
+
+                                </div>
+
+                                <!-- Labels on pie sections -->
+                                <a href="http://192.168.40.5:8003/en/devices">
+                                    <div class="label label-devices">Devices</div>
+                                </a>
+                                <a href="http://192.168.40.5:8003/en/users">
+                                    <div class="label label-users">Users</div>
+                                </a>
+                                <a href="http://192.168.40.5:8003/en/all/logs">
+                                    <div class="label label-reports">Reports</div>
+                                </a>
+
+                                <!-- Fingerprint icon -->
+                                <img class="fingerprint" src="http://192.168.40.5:8003/images/SVG/biowaveIcon.svg" alt="BioWave">
+
+                                <!-- Curved SVG text -->
+                                <svg width="300" height="150" class="curved-text-svg">
+                                    <defs>
+                                        <path id="textcurve" d="M50,150 A100,100 0 0,1 250,150" fill="none"/>
+                                    </defs>
+                                    <text width="300">
+                                        <textPath href="#textcurve" startOffset="50%" text-anchor="middle" class="curved-text">
+                                            Identity Management
+                                        </textPath>
+                                    </text>
+                                </svg>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <!-- /.container-fluid-->
+        <!-- /.content-wrapper-->
+        <footer class="sticky-footer">
+    <div class="container">
+        <div class="text-center">
+         <a href="https://aranasecurity.com/" target="_blank"> <small>Copyright © Arana Security 2026</small> </a>
+        </div>
+    </div>
+</footer>
+<!-- Scroll to Top Button-->
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fa fa-angle-up"></i>
+</a>
+    </div>
+    <script src="http://192.168.40.5:8003/js/pusher.min.js"></script>
+    <script>
+    window.createLocalPusherClient = function () {
+                    return new Pusher("local", {
+                cluster: "mt1",
+                wsHost: "192.168.40.145",
+                wsPort: 6001,
+                wssPort: 6001,
+                forceTLS: false,
+                disableStats: true,
+                encrypted: false,
+                enabledTransports: ['ws', 'wss'],
+            });
+            };
+</script>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
+    </script>
+
+    <script src="http://192.168.40.5:8003/js/jquery.min.js"></script>
+    <script src="http://192.168.40.5:8003/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+        integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="http://192.168.40.5:8003/js/jquery.easing.min.js"></script>
+    <script>
+        // remove active class from all
+        $(".navbar-sidenav .nav-item").removeClass('active');
+        // match path only so query params (e.g. ?date=) still highlight the nav item
+        var currentUrl = window.location.origin + window.location.pathname;
+        $(".nav-item a[href='" + currentUrl + "']").parent().addClass('active');
+    </script>
+        <!-- Custom scripts for all pages-->
+    <script src="http://192.168.40.5:8003/js/sb-admin.min.js"></script>
+    <script src="http://192.168.40.5:8003/js/particles/tsparticles.min.js"></script>
+    <script src="http://192.168.40.5:8003/js/particles/jquery.particles.min.js"></script>
+    <script>
+        tsParticles.loadJSON("particles-js", 'http://192.168.40.5:8003/js/particles.json')
+            .then((container) => {
+                console.log("callback - tsparticles config loaded");
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+    </script>
+    <script type="text/javascript">
+        var notificationsWrapper = $('.notification-popup');
+        notificationsWrapper.hide();
+        const fallbackNotificationImage =
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23edf0f3'/%3E%3Ccircle cx='90' cy='68' r='28' fill='%23c7ced8'/%3E%3Cpath d='M36 152c10-30 34-44 54-44s44 14 54 44' fill='%23c7ced8'/%3E%3C/svg%3E";
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, function(char) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                } [char];
+            });
+        }
+
+
+        function normalizeStatus(status) {
+            const normalized = String(status ?? '').trim().toLowerCase();
+            if (normalized === 'matched') {
+                return {
+                    label: 'Matched',
+                    className: 'is-granted'
+                };
+            }
+            if (normalized === 'not matched') {
+                return {
+                    label: 'Not Matched',
+                    className: 'is-denied'
+                };
+            }
+            if (normalized === 'blocked') {
+                return {
+                    label: 'Blocked',
+                    className: 'is-denied'
+                };
+            }
+            if (normalized === 'expired') {
+                return {
+                    label: 'Expired',
+                    className: 'is-denied'
+                };
+            }
+            if (['granted', 'approved', 'allow', 'allowed', 'success', 'accepted'].includes(normalized)) {
+                return {
+                    label: 'Granted',
+                    className: 'is-granted'
+                };
+            }
+            if (['denied', 'rejected', 'declined', 'failed'].includes(normalized)) {
+                return {
+                    label: 'Denied',
+                    className: 'is-denied'
+                };
+            }
+            return null;
+        }
+
+        const swalNotificationStack = [];
+        let isNotificationRendering = false;
+        let swalReplaceWithoutPop = false;
+        let swalIdSeq = 0;
+
+        function buildAttendanceNotificationHtml(data) {
+            const status = normalizeStatus(data.status);
+            const title = escapeHtml(data.title || 'Notification');
+            const notificationBody = escapeHtml(data.notification || '');
+            const userName = escapeHtml(data.user_full_name || 'Unknown User');
+            const stationRaw = data.station_name;
+            const stationName = escapeHtml(
+                stationRaw !== undefined && stationRaw !== null ? String(stationRaw) : 'Unknown Station'
+            );
+            const dateLabel = escapeHtml(data.occurred_at);
+            const statusHtml = status ?
+                `<span class="attendance-notification-status ${status.className}">${escapeHtml(status.label)}</span>` :
+                '';
+            const imageSrc = escapeHtml(data.image_url || fallbackNotificationImage);
+
+            return `
+                <div class="attendance-notification-card">
+                    <div class="attendance-notification-header">
+                        <p class="attendance-notification-title">${title}</p>
+                    </div>
+                    <div class="attendance-notification-image-wrapper">
+                        <img class="attendance-notification-image"
+                             src="${imageSrc}"
+                             alt="User image"
+                             onerror="this.onerror=null;this.src='${fallbackNotificationImage}';">
+                    </div>
+                    <div class="attendance-notification-user-row">
+                        <p class="attendance-notification-user">${userName}</p>
+                        ${statusHtml}
+                    </div>
+                    <div class="attendance-notification-meta-row">
+                        <p class="attendance-notification-station">${stationName}</p>
+                        <p class="attendance-notification-date">${dateLabel}</p>
+                    </div>
+                    <div class="attendance-notification-body">
+                        <i class="fa fa-info-circle attendance-notification-body-icon" aria-hidden="true"></i>
+                        <span>${notificationBody}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showLatestAttendanceNotification() {
+            if (isNotificationRendering || swalNotificationStack.length === 0) {
+                return;
+            }
+
+            isNotificationRendering = true;
+            const latestNotification = swalNotificationStack[swalNotificationStack.length - 1];
+            const stackDepth = swalNotificationStack.length;
+            const swalDomId = 'attendance-notification-swal-' + String(++swalIdSeq);
+
+            Swal.fire({
+                toast: true,
+                position: 'bottom-end',
+                showConfirmButton: false,
+                showCloseButton: true,
+                closeButtonHtml: '&times;',
+                timer: 8000,
+                timerProgressBar: true,
+                width: 360,
+                customClass: {
+                    popup: 'attendance-notification-popup',
+                    closeButton: 'attendance-notification-close'
+                },
+                html: buildAttendanceNotificationHtml(latestNotification),
+                didOpen: function(popup) {
+                    popup.setAttribute('id', swalDomId);
+                    popup.setAttribute('data-attendance-stack-index', String(stackDepth));
+
+                }
+            }).then(function() {
+                isNotificationRendering = false;
+
+                if (swalReplaceWithoutPop) {
+                    swalReplaceWithoutPop = false;
+                    showLatestAttendanceNotification();
+                    return;
+                }
+
+                swalNotificationStack.pop();
+
+                if (swalNotificationStack.length > 0) {
+                    showLatestAttendanceNotification();
+                }
+            });
+        }
+
+        function showAttendanceNotificationCard(data) {
+            swalNotificationStack.push(data);
+            if (Swal.isVisible()) {
+                swalReplaceWithoutPop = true;
+                Swal.close();
+                return;
+            }
+            showLatestAttendanceNotification();
+        }
+
+        var pusher = window.createLocalPusherClient();
+        var channel = pusher.subscribe('status-liked');
+
+        // Bind a function to a Event (the full Laravel class)
+        channel.bind('App\\Events\\StatusLiked', function(data) {
+            var client_code = "aranasecurity1";
+            if (data.ClientCode == client_code) {
+                var newNotificationHtml = `
+<div class="modal fade show" id="pusher" tabindex="-1" role="dialog" aria-labelledby="pusherLabel"
+     style="display: block; padding-right: 15px;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pusherLabel">User Verification</h5>
+                <button type="button" class="close close-modal" id="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="user-image" >
+
+                                </div>
+                                <div class="user-details">
+                                    <div class="row">
+
+                                        <div class="col-lg-6">
+                                            <h4>User Details</h4>
+                                            <div class="item">
+
+                                                <h6>Customer Reference:</h6> <span class=" float-right ">` + data.id + `</span>
+                                                <br>
+                                    </div>
+
+                         <div class="item">
+                                        <h6>Given Name:</h6> <span class=" float-right ">` + data.f_name + `</span>
+                                        <br>
+                                    </div>
+                                    <div class="item">
+                                        <h6>Last-Name</h6> <span class=" float-right ">` + data.l_name + `</span>
+                                        <br>
+                                    </div>
+                                    <div class="item">
+                                        <h6>Registered Date</h6> <span class=" float-right ">` + data.registered_date + `</span>
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+
+                                    <div class="user-deposit-boxes">
+                                        <h4>User Deposit Boxes</h4>
+
+                                        <table class="table ">
+                                            <thead>
+
+                                            <tr>
+                                                <th scope="col">#Box</th>
+                                                <th scope="col">Start Date</th>
+                                                <th scope="col">Expiry Date</th>
+                                                <th scope="col">Authentication</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+`;
+                data.boxes.forEach((item, index) => {
+                    newNotificationHtml += `
+ <tr>
+                                 <td>` + item.deposit_box_num + `</td>
+                                 <td>` + item.starting_date + `</td>
+`
+
+                    if (new Date(item.expiry_date).getTime() <= new Date().getTime()) {
+                        newNotificationHtml += `
+               <td> <span class="badge badge-danger"> ` + item.expiry_date + ` </span></td>
+                `
+                    } else {
+                        newNotificationHtml += `
+                <td><span class="badge badge-success"> ` + item.expiry_date + ` </span></td>
+                `
+                    }
+                    newNotificationHtml += `
+                                 <td>` + item.authentication + `</td>
+                             </tr>`
+                })
+                newNotificationHtml += `
+
+
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary close-modal" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        `;
+
+
+                notificationsWrapper.html(newNotificationHtml);
+                notificationsWrapper.show();
+                $(".close-modal").click(function() {
+                    notificationsWrapper.hide();
+                });
+
+            }
+        });
+        popup_alert = $('#popup-alert')
+        $('#close-popup-alert').on('click', function() {
+            popup_alert.removeClass('d-block')
+                .addClass('d-none');
+        })
+        $('#auto-sync').on('click', function() {
+            if (0 === 0) {
+                url = 'http://192.168.40.5:8003/en/automatic/sync';
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    headers: {
+                        'api-key': ''
+                    },
+                    dataType: 'json',
+                    data: {
+                        client_code: 'aranasecurity1'
+                    },
+                    beforeSend: function() {
+                        // Show loading spinner or do any other action here
+                        $('#popup-alert-p').html('Please wait!');
+                        popup_alert
+                            .removeClass('d-none')
+                            .addClass('d-block');
+                    },
+                    success: function(data) {
+                        $('#popup-alert-p').html(data);
+                        popup_alert
+                            .removeClass('d-none')
+                            .addClass('d-block');
+                    },
+                    error: function(xhr, status, error) {
+                        $('#popup-alert-p').html(xhr.responseText);
+                    }
+                });
+            } else {
+                $('#popup-alert-p').html("There is another sync process in background");
+
+                popup_alert
+                    .removeClass('alert-success d-none')
+                    .addClass('alert-danger d-block');
+            }
+
+        });
+
+        var admin_id = 1;
+        var client_code = "aranasecurity1";
+        var channel2 = pusher.subscribe('attendance-violation');
+        channel2.bind('attendance-notification', function(data) {
+            // alert(JSON.stringify(data));
+
+            if (client_code == data.client_code) {
+                if (data.section_id == 5) {
+                    showAttendanceNotificationCard(data);
+                } else {
+                    toastr.info(data.title + "<br>" + data.notification);
+                }
+            }
+        });
+
+        var channel3 = pusher.subscribe('assaabloy-offline-card');
+        // const inputElement = document.getElementById('clear');
+        // if (inputElement.value.length === 0) {
+
+        function pusherCallBack(data) {
+            // var rand = Math.floor(Math.random() * 10000);
+            // console.log(data);
+            // console.log("randddd");
+            const inputElement = document.getElementById('clear');
+            inputElement.setAttribute('data-random', data.randomInput);
+            // $('#clear').data('random', rand);
+            // alert(JSON.stringify(data.CUID));
+            var client_code = "aranasecurity1";
+            if (client_code == data.client_code) {
+                const createRoute = 'http://192.168.40.5:8003/en/offline/assaabloy/card/operation/create';
+                let editRoute = 'http://192.168.40.5:8003/en/offline/assaabloy/card/operation/edit/:id'
+                editRoute = editRoute.replace(':id', data.card_id);
+                const formRoute = data.process === 'create' ? createRoute :
+                    editRoute
+                let formButtonValue = "";
+                let paragraphValue = "";
+                let pFontSize = "";
+                if (data.process === 'create') {
+                    formButtonValue = 'Setup';
+                    paragraphValue = 'This card is unknown, you can add it now.';
+                    pFontSize = "19px";
+                } else {
+                    formButtonValue = 'Edit';
+                    paragraphValue = 'This setup card is already existed.';
+                    pFontSize = "23px";
+
+
+                }
+
+                $('#card-offline-form').attr('action', formRoute);
+                $('#card-offline-form-submit-button').val(formButtonValue);
+                $('#paragraph-of-modal').text(paragraphValue).css("font-size", pFontSize);
+                // Show the modal
+                const modal = document.getElementById('modal');
+                modal.style.display = 'block';
+                if ((data.process === 'update' && data.is_audit) || (data.process === 'update' && data.is_access)) $(
+                    "#clear").text("clear");
+                else $("#clear").text("cancel");
+                $(".close").click(function() {
+                    modal.style.display = 'none';
+                });
+                $(".cancel").click(function() {
+                    if ($(this).text() === 'clear' && $(this).data('random') === data.randomInput) {
+                        channel3.unbind("offline-card");
+                        // console.log( this.getAttribute('data-random'), data.randomInput, data);
+                        if (data.process === 'update') {
+                            $.get('/en/offline/assaabloy/clear/data', {
+                                CUID: data.CUID,
+                                card_id: data.card_id,
+                                board_ip: data.board_ip,
+                                admin_id: data.admin_id,
+                                operation_type: data.is_access ? "access_card" : "audit_trail_card"
+                            }, function(data) {
+                                toastr.info(data.msg);
+                                console.log(data.msg);
+                                channel3.bind('offline-card', pusherCallBack);
+                                // inputElement.setAttribute('data-random', "");
+                                // console.log("called successfully", inputElement);
+                            }, 'json');
+                        }
+                    }
+                    modal.style.display = 'none';
+
+                });
+                const inputContainer = document.getElementById('input-container');
+
+                function create_input($type, $name, $classes, $value = "", $min = "", $max = "") {
+                    const input = document.createElement('input');
+                    input.type = $type;
+                    input.id = $name;
+                    input.name = $name;
+                    input.value = $value;
+                    if ($min) input.min = $min
+                    if ($max) input.max = $max
+                    input.classList.add($classes);
+                    inputContainer.appendChild(input);
+                }
+
+                create_input("hidden", "CUID", "form-control", data.CUID);
+            }
+
+        }
+
+
+        channel3.bind('offline-card', pusherCallBack);
+
+        // }
+        $('body').on('click', '.dropdown-submenu > a', function(e) {
+            var submenu = $(this).next('.dropdown-menu');
+            if (!submenu.hasClass('show')) {
+                submenu.parents('.dropdown-menu').first().find('.show').removeClass('show');
+            }
+            submenu.toggleClass('show');
+
+            $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
+                $('.dropdown-submenu .show').removeClass('show');
+            });
+
+            return false;
+        });
+    </script>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</body>
+
+</html>

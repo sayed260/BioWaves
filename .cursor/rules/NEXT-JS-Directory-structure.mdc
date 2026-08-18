@@ -1,0 +1,50 @@
+---
+alwaysApply: true
+---
+
+.
+├── public/                     # Static assets (images, fonts)
+├── src/
+│   ├── app/                    # Routing Layer (App Router)
+│   │   ├── (auth)/             # Auth Route Group
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx      # Auth-specific layout
+│   │   ├── dashboard/          # Protected Routes
+│   │   │   ├── page.tsx
+│   │   │   └── layout.tsx      # Dashboard layout (Sidebar/AppBar)
+│   │   ├── api/                # API Routes (Route Handlers)
+│   │   ├── layout.tsx          # Root Layout (Wraps app in ThemeRegistry)
+│   │   └── page.tsx            # Landing Page
+│   │
+│   ├── views/                  # Page slices (one per route/screen; avoid "pages" - reserved by Next.js)
+│   │   ├── home/               # Home page
+│   │   │   ├── components/     # Page-specific components
+│   │   │   ├── constants.ts    # SEO/metadata
+│   │   │   └── index.ts        # Public API
+│   │   └── products/           # Product pages
+│   │       └── dedicated-proxies/
+│   │           ├── components/
+│   │           ├── constants.ts
+│   │           └── index.ts
+│   │
+│   ├── shared/                 # Common / Domain Agnostic
+│   │   ├── components/         # Global UI Components
+│   │   │   ├── feedback/       # Custom Snackbars, Alerts
+│   │   │   ├── inputs/         # Custom TextFields, Selects
+│   │   │   └── layout/         # PageWrapper, Section
+│   │   ├── hooks/              # Global Hooks (useToggle, useScroll)
+│   │   ├── theme/              # MUI Theme Configuration
+│   │   │   ├── palette.ts      # Colors
+│   │   │   ├── typography.ts   # Fonts
+│   │   │   ├── components.ts   # Component overrides (MUI defaults)
+│   │   │   ├── theme.ts        # Main theme export
+│   │   │   └── ThemeRegistry.tsx # ESSENTIAL: Emotion Cache for Next.js
+│   │   ├── utils/              # Helper functions
+│   │   └── types/              # Global TS interfaces
+│   │
+│   └── lib/                    # 3rd party configs (Axios, Dayjs, etc.)
+│
+├── next.config.js
+├── tsconfig.json
+└── package.json
