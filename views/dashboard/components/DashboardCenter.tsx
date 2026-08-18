@@ -73,9 +73,9 @@ export default function DashboardCenter() {
             color: theme.palette.dashboard?.centerRing || '#AEC2DA',
           })}
         >
-          <line x1="112.5" y1="112.5" x2="112.5" y2="18" stroke="currentColor" strokeWidth="2" />
-          <line x1="112.5" y1="112.5" x2="190" y2="175" stroke="currentColor" strokeWidth="2" />
-          <line x1="112.5" y1="112.5" x2="35" y2="175" stroke="currentColor" strokeWidth="2" />
+          <line x1="112.5" y1="112.5" x2="112.5" y2="0" stroke="currentColor" strokeWidth="2" />
+          <line x1="112.5" y1="112.5" x2="220" y2="175" stroke="currentColor" strokeWidth="2" />
+          <line x1="112.5" y1="112.5" x2="0" y2="175" stroke="currentColor" strokeWidth="2" />
         </Box>
 
         {/* Inner Sections: Reports, Users, Devices */}

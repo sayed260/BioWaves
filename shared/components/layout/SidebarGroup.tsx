@@ -8,7 +8,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import SidebarItem from '@/shared/components/layout/SidebarItem';
 import type { SidebarNavItem } from '@/shared/types/navigation';
 
@@ -16,6 +16,7 @@ interface SidebarGroupProps {
   item: SidebarNavItem;
   depth?: number;
   isActive: boolean;
+  onNavigate?: () => void;
 }
 
 function MaterialIcon({ name }: { name: string }) {
@@ -55,8 +56,15 @@ function SidebarIcon({ item }: { item: SidebarNavItem }) {
   return null;
 }
 
-export default function SidebarGroup({ item, depth = 0, isActive }: SidebarGroupProps) {
+export default function SidebarGroup({ item, depth = 0, isActive, onNavigate }: SidebarGroupProps) {
   const [open, setOpen] = useState(isActive);
+
+  // If this group becomes active via navigation, ensure it expands
+  useEffect(() => {
+    if (isActive) {
+      setOpen(true);
+    }
+  }, [isActive]);
 
   const hasChildren = useMemo(() => Boolean(item.children?.length), [item.children]);
 
@@ -69,10 +77,11 @@ export default function SidebarGroup({ item, depth = 0, isActive }: SidebarGroup
       <ListItemButton
         onClick={() => setOpen((prev) => !prev)}
         sx={(theme) => ({
-          pl: depth === 0 ? 2 : 3 + depth,
+          pl: depth === 0 ? 2 : 3 + depth * 1.5,
           pr: 2,
           py: 1,
           mb: 0.25,
+          borderRadius: 1,
           minHeight: 44,
           display: 'flex',
           alignItems: 'center',
@@ -116,7 +125,12 @@ export default function SidebarGroup({ item, depth = 0, isActive }: SidebarGroup
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List disablePadding component="nav">
           {item.children?.map((child) => (
-            <SidebarItem key={child.id} item={child} depth={depth + 1} />
+            <SidebarItem
+              key={child.id}
+              item={child}
+              depth={depth + 1}
+              onNavigate={onNavigate}
+            />
           ))}
         </List>
       </Collapse>
