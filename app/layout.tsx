@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { Roboto } from 'next/font/google';
 import DashboardLayout from '@/shared/components/layout/DashboardLayout';
 import ThemeRegistry from '@/shared/theme/ThemeRegistry';
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
   description: 'BioWave identity and access management portal',
 };
 
-export default function RootLayout({ children }: React.PropsWithChildren) {
+export default async function RootLayout({ children }: React.PropsWithChildren) {
+  const themeMode = (await cookies()).get('biowave-color-mode')?.value;
+  const initialMode = themeMode === 'dark' ? 'dark' : 'light';
+
   return (
     <html lang="en" className={roboto.className}>
       <head>
@@ -25,7 +29,7 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
         />
       </head>
       <body>
-        <ThemeRegistry>
+        <ThemeRegistry initialMode={initialMode}>
           <DashboardLayout>{children}</DashboardLayout>
         </ThemeRegistry>
       </body>

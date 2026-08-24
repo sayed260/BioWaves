@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BIOWAVE_LOGO_SRC, SIDEBAR_NAV_ITEMS } from '@/shared/components/layout/sidebar/sidebar.constants';
 import SidebarItem from '@/shared/components/layout/SidebarItem';
-import { HEADER_HEIGHT, SIDEBAR_WIDTH } from '@/shared/constants/layout';
+import { SIDEBAR_WIDTH } from '@/shared/constants/layout';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -16,10 +16,8 @@ interface SidebarProps {
 }
 
 function SidebarContent({
-  showMobileHeader = false,
   onNavigate,
 }: {
-  showMobileHeader?: boolean;
   onNavigate?: () => void;
 }) {
   return (
@@ -33,30 +31,28 @@ function SidebarContent({
         boxSizing: 'border-box',
       })}
     >
-      {showMobileHeader && (
-        <Box
-          component={Link}
-          href="/dashboard"
-          onClick={onNavigate}
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            px: 2,
-            py: 2,
-            borderBottom: (theme) => `1px solid ${theme.palette.sidebar.divider}`,
-            textDecoration: 'none',
-          }}
-        >
-          <Image
-            src={BIOWAVE_LOGO_SRC}
-            alt="BioWave"
-            width={130}
-            height={36}
-            priority
-            style={{ width: 'auto', height: 32, maxWidth: 130 }}
-          />
-        </Box>
-      )}
+      <Box
+        component={Link}
+        href="/dashboard"
+        onClick={onNavigate}
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          px: 2,
+          py: 2,
+          borderBottom: (theme) => `1px solid ${theme.palette.sidebar.divider}`,
+          textDecoration: 'none',
+        }}
+      >
+        <Image
+          src={BIOWAVE_LOGO_SRC}
+          alt="BioWave"
+          width={130}
+          height={36}
+          priority
+          style={{ width: 'auto', height: 32, maxWidth: 130 }}
+        />
+      </Box>
 
       <Box
         sx={{
@@ -106,7 +102,7 @@ export default function Sidebar({ mobileOpen, onMobileClose, variant }: SidebarP
           },
         }}
       >
-        <SidebarContent showMobileHeader onNavigate={onMobileClose} />
+        <SidebarContent onNavigate={onMobileClose} />
       </Drawer>
     );
   }
@@ -122,8 +118,8 @@ export default function Sidebar({ mobileOpen, onMobileClose, variant }: SidebarP
         '& .MuiDrawer-paper': {
           width: SIDEBAR_WIDTH,
           boxSizing: 'border-box',
-          top: `${HEADER_HEIGHT}px`,
-          height: `calc(100vh - ${HEADER_HEIGHT}px)`,
+            top: 0,
+            height: '100vh',
           borderRight: (theme) => `1px solid ${theme.palette.sidebar.divider}`,
           borderTop: 'none',
           borderBottom: 'none',

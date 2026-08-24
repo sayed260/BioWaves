@@ -56,7 +56,10 @@ function SidebarIcon({ item }: { item: SidebarNavItem }) {
 }
 
 function isItemActive(item: SidebarNavItem, pathname: string): boolean {
-  if (item.href && pathname === item.href) {
+  const cleanPathname = pathname.replace(/^\/(ar|en|jpn|fr)(\/|$)/i, '/').replace(/\/$/, '') || '/';
+  const itemHref = item.href ? item.href.replace(/\/$/, '') || '/' : undefined;
+
+  if (itemHref && (pathname === item.href || cleanPathname === itemHref)) {
     return true;
   }
 
@@ -68,6 +71,12 @@ export default function SidebarItem({ item, depth = 0, onNavigate }: SidebarItem
   const hasChildren = Boolean(item.children?.length);
   const isActive = useMemo(() => isItemActive(item, pathname), [item, pathname]);
 
+  const targetHref = useMemo(() => {
+    if (!item.href) return '#';
+    const match = pathname.match(/^\/(ar|en|jpn|fr)(\/|$)/i);
+    return match ? `/${match[1].toLowerCase()}${item.href}` : item.href;
+  }, [item.href, pathname]);
+
   if (hasChildren) {
     return <SidebarGroup item={item} depth={depth} isActive={isActive} onNavigate={onNavigate} />;
   }
@@ -75,7 +84,7 @@ export default function SidebarItem({ item, depth = 0, onNavigate }: SidebarItem
   return (
     <ListItemButton
       component={Link}
-      href={item.href ?? '#'}
+      href={targetHref}
       selected={isActive}
       onClick={onNavigate}
       sx={(theme) => ({
